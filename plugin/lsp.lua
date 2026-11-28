@@ -14,7 +14,6 @@ local function setup()
 				vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
 			end
 
-			map("grn", vim.lsp.buf.rename, "Rename")
 			map("ga", vim.lsp.buf.code_action, "Code Action", { "n", "x" })
 			map("gd", require("telescope.builtin").lsp_definitions, "Definition")
 			map("gD", vim.lsp.buf.declaration, "Declaration")
@@ -26,9 +25,6 @@ local function setup()
 			map("<leader>th", function()
 				vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 			end, "Toggle Inlay Hints")
-			map("K", function()
-				vim.lsp.buf.hover({ border = "rounded" })
-			end, "Hover docs")
 
 			local client = vim.lsp.get_client_by_id(event.data.client_id)
 			if client and client.name == "clangd" then
@@ -39,7 +35,7 @@ local function setup()
 
 	vim.diagnostic.config({
 		severity_sort = true,
-		float = { border = "rounded", source = "if_many" },
+		float = { source = "if_many" },
 		underline = { severity = vim.diagnostic.severity.ERROR },
 		signs = {
 			text = {
@@ -52,12 +48,7 @@ local function setup()
 		virtual_text = { source = "if_many", spacing = 2 },
 	})
 
-	local capabilities = require("blink.cmp").get_lsp_capabilities()
-
-	vim.lsp.config("clangd", { capabilities = capabilities })
-	vim.lsp.config("basedpyright", { capabilities = capabilities })
 	vim.lsp.config("lua_ls", {
-		capabilities = capabilities,
 		settings = {
 			Lua = {
 				completion = {

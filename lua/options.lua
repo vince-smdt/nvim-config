@@ -37,3 +37,6 @@ vim.o.smartcase = true
 
 -- Save & Exit
 vim.o.confirm = true
+
+-- Floating windows
+vim.o.winborder = "rounded"
