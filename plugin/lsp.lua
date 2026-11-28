@@ -2,24 +2,9 @@ local function setup()
 	vim.pack.add({
 		{ src = GH .. "neovim/nvim-lspconfig" },
 		{ src = GH .. "mason-org/mason.nvim" },
-		{ src = GH .. "mrcjkb/rustaceanvim" },
 	})
 
 	require("mason").setup()
-
-	vim.g.rustaceanvim = {
-		server = {
-			capabilities = require("blink.cmp").get_lsp_capabilities(),
-		},
-	}
-
-	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-		if vim.bo[buf].filetype == "rust" then
-			vim.api.nvim_buf_call(buf, function()
-				vim.cmd("runtime! ftplugin/rust.lua")
-			end)
-		end
-	end
 
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
