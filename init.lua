@@ -1,3 +1,5 @@
+vim.loader.enable()
+
 require("options")
 require("remap")
 require("autocmd")

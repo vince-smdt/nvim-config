@@ -2,66 +2,70 @@ vim.pack.add({
 	{ src = GH .. "nvim-lua/plenary.nvim" },
 	{ src = GH .. "ThePrimeagen/harpoon", version = "harpoon2" },
 })
-
-local harpoon = require("harpoon")
-
-harpoon:setup()
+local harpoon
+local function hp()
+	if not harpoon then
+		harpoon = require("harpoon")
+		harpoon:setup()
+	end
+	return harpoon
+end
 
 local maps = {
 	{
 		k = "<leader>a",
 		d = "Harpoon add file",
 		m = function()
-			harpoon:list():add()
+			hp():list():add()
 		end,
 	},
 	{
 		k = "<C-e>",
 		d = "Harpoon menu",
 		m = function()
-			harpoon.ui:toggle_quick_menu(harpoon:list())
+			hp().ui:toggle_quick_menu(harpoon:list())
 		end,
 	},
 	{
 		k = "<C-h>",
 		d = "Harpoon file 1",
 		m = function()
-			harpoon:list():select(1)
+			hp():list():select(1)
 		end,
 	},
 	{
 		k = "<C-j>",
 		d = "Harpoon file 2",
 		m = function()
-			harpoon:list():select(2)
+			hp():list():select(2)
 		end,
 	},
 	{
 		k = "<C-k>",
 		d = "Harpoon file 3",
 		m = function()
-			harpoon:list():select(3)
+			hp():list():select(3)
 		end,
 	},
 	{
 		k = "<C-l>",
 		d = "Harpoon file 4",
 		m = function()
-			harpoon:list():select(4)
+			hp():list():select(4)
 		end,
 	},
 	{
 		k = "<C-p>",
 		d = "Harpoon previous",
 		m = function()
-			harpoon:list():prev()
+			hp():list():prev()
 		end,
 	},
 	{
 		k = "<C-n>",
 		d = "Harpoon next",
 		m = function()
-			harpoon:list():next()
+			hp():list():next()
 		end,
 	},
 }

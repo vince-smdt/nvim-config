@@ -18,12 +18,15 @@ vim.opt.guicursor = "n-v-c-i:block"
 -- Scrolling
 vim.o.scrolloff = 10
 
+-- Mouse
+vim.o.mouse = ""
+
 -- Whitespace
 vim.o.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
 -- Vim Mode
-vim.o.showmode = true
+vim.o.showmode = false
 
 -- Undo
 vim.o.undofile = true

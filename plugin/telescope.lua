@@ -16,9 +16,12 @@ vim.api.nvim_create_autocmd("VimEnter", {
 		end
 
 		require("telescope").setup({
+			defaults = {
+				path_display = { "smart" },
+			},
 			pickers = {
 				find_files = {
-					hidden = true,
+					hidden = false,
 				},
 			},
 			extensions = {

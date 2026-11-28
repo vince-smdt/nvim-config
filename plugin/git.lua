@@ -1,6 +1,7 @@
 vim.pack.add({
 	{ src = GH .. "tpope/vim-fugitive" },
 	{ src = GH .. "lewis6991/gitsigns.nvim" },
+	{ src = GH .. "idanarye/vim-merginal" },
 })
 
 local maps = {
@@ -30,13 +31,6 @@ local maps = {
 		d = "Git: Push",
 		m = function()
 			vim.cmd("G push")
-		end,
-	},
-	{
-		k = "<leader>gs",
-		d = "Git: Status",
-		m = function()
-			vim.cmd("G status")
 		end,
 	},
 }

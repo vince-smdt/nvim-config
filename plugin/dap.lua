@@ -68,6 +68,10 @@ vim.api.nvim_create_autocmd("VimEnter", {
 			dap.step_out()
 		end, opts_with_desc("DAP: Step Out"))
 
+		vim.keymap.set("n", "<leader>dp", function()
+			require("dap").pause()
+		end, opts_with_desc("DAP: Pause"))
+
 		vim.keymap.set("n", "<leader>dq", function()
 			require("dap").terminate()
 		end, opts_with_desc("DAP: Terminate Debugging"))
