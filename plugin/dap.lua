@@ -44,40 +44,36 @@ vim.api.nvim_create_autocmd("VimEnter", {
 			dapui.open()
 		end
 
-		local function opts_with_desc(desc)
-			return { noremap = true, silent = true, desc = desc }
-		end
-
 		vim.keymap.set("n", "<leader>db", function()
 			dap.toggle_breakpoint()
-		end, opts_with_desc("DAP: Toggle Breakpoint"))
+		end, { desc = "DAP: Toggle Breakpoint" })
 
 		vim.keymap.set("n", "<leader>dc", function()
 			dap.continue()
-		end, opts_with_desc("DAP: Continue / Start"))
+		end, { desc = "DAP: Continue / Start" })
 
 		vim.keymap.set("n", "<leader>do", function()
 			dap.step_over()
-		end, opts_with_desc("DAP: Step Over"))
+		end, { desc = "DAP: Step Over" })
 
 		vim.keymap.set("n", "<leader>di", function()
 			dap.step_into()
-		end, opts_with_desc("DAP: Step Into"))
+		end, { desc = "DAP: Step Into" })
 
 		vim.keymap.set("n", "<leader>dO", function()
 			dap.step_out()
-		end, opts_with_desc("DAP: Step Out"))
+		end, { desc = "DAP: Step Out" })
 
 		vim.keymap.set("n", "<leader>dp", function()
-			require("dap").pause()
-		end, opts_with_desc("DAP: Pause"))
+			dap.pause()
+		end, { desc = "DAP: Pause" })
 
 		vim.keymap.set("n", "<leader>dq", function()
-			require("dap").terminate()
-		end, opts_with_desc("DAP: Terminate Debugging"))
+			dap.terminate()
+		end, { desc = "DAP: Terminate Debugging" })
 
 		vim.keymap.set("n", "<leader>du", function()
 			dapui.toggle()
-		end, opts_with_desc("DAP: Toggle UI"))
+		end, { desc = "DAP: Toggle UI" })
 	end,
 })

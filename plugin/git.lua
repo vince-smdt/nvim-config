@@ -4,40 +4,31 @@ vim.pack.add({
 	{ src = GH .. "idanarye/vim-merginal" },
 })
 
-local maps = {
-	{
-		k = "<leader>gb",
-		d = "Git: Blame",
-		m = function()
-			vim.cmd("G blame")
-		end,
-	},
-	{
-		k = "<leader>gd",
-		d = "Git: Diff",
-		m = function()
-			vim.cmd("Gdiffsplit")
-		end,
-	},
-	{
-		k = "<leader>gpl",
-		d = "Git: Pull",
-		m = function()
-			vim.cmd("G pull")
-		end,
-	},
-	{
-		k = "<leader>gps",
-		d = "Git: Push",
-		m = function()
-			vim.cmd("G push")
-		end,
-	},
-}
+vim.keymap.set("n", "<leader>gs", function()
+	vim.cmd.Git()
+	vim.cmd.only()
+end, { desc = "Git: Status" })
 
-for _, map in ipairs(maps) do
-	vim.keymap.set("n", map.k, map.m, { desc = map.d })
-end
+vim.keymap.set("n", "<leader>gm", function()
+	vim.cmd.Merginal()
+	vim.cmd.only()
+end, { desc = "Git: Merginal" })
+
+vim.keymap.set("n", "<leader>gb", function()
+	vim.cmd("G blame")
+end, { desc = "Git: Blame" })
+
+vim.keymap.set("n", "<leader>gd", function()
+	vim.cmd("Gdiffsplit")
+end, { desc = "Git: Diff" })
+
+vim.keymap.set("n", "<leader>gpl", function()
+	vim.cmd("G pull")
+end, { desc = "Git: Pull" })
+
+vim.keymap.set("n", "<leader>gps", function()
+	vim.cmd("G push")
+end, { desc = "Git: Push" })
 
 local gitsigns = require("gitsigns")
 

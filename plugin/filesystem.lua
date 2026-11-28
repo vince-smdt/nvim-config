@@ -10,3 +10,5 @@ require("oil").setup({
 		show_hidden = true,
 	},
 })
+
+vim.keymap.set("n", "<leader>e", vim.cmd.Oil, { desc = "Open file [E]xplorer" })
