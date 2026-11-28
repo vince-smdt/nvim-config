@@ -4,4 +4,4 @@ vim.pack.add({
 	},
 })
 
-vim.keymap.set("n", "gs", "<cmd>ClangdSwitchSourceHeader<cr>", { desc = "Switch Source/Header (C/C++)" })
+vim.keymap.set("n", "gs", "<cmd>ClangdSwitchSourceHeader<cr>", { buffer = true, desc = "Switch Source/Header (C/C++)" })

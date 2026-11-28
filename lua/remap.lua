@@ -1,7 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.keymap.set("n", "<leader>fe", vim.cmd.Oil)
+vim.keymap.set("n", "<leader>e", vim.cmd.Oil, { desc = "Open file [E]xplorer" })
 
 vim.keymap.set("n", "<leader>gm", function()
     vim.cmd.Merginal()

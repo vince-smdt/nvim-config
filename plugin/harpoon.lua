@@ -23,7 +23,7 @@ local maps = {
 		k = "<C-e>",
 		d = "Harpoon menu",
 		m = function()
-			hp().ui:toggle_quick_menu(harpoon:list())
+			hp().ui:toggle_quick_menu(hp():list())
 		end,
 	},
 	{
