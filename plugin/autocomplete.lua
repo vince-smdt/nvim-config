@@ -5,6 +5,12 @@ local function setup()
 		{ src = GH .. "folke/lazydev.nvim" },
 	})
 
+	require("lazydev").setup({
+		library = {
+			{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+		},
+	})
+
 	require("blink.cmp").setup({
 		keymap = { preset = "default" },
 		completion = {
