@@ -12,10 +12,6 @@
       "rev": "f29d8bac6549bc1e7d699c83f680823d7def98bd",
       "src": "https://github.com/saghen/blink.lib"
     },
-    "clangd_extensions.nvim": {
-      "rev": "78c2ecd659d54972be17aa6ba2deac3c53223b80",
-      "src": "https://github.com/p00f/clangd_extensions.nvim"
-    },
     "conform.nvim": {
       "rev": "dca1a190aa85f9065979ef35802fb77131911106",
       "src": "https://github.com/stevearc/conform.nvim"

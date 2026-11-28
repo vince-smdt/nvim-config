@@ -44,6 +44,11 @@ local function setup()
 			map("K", function()
 				vim.lsp.buf.hover({ border = "rounded" })
 			end, "Hover docs")
+
+			local client = vim.lsp.get_client_by_id(event.data.client_id)
+			if client and client.name == "clangd" then
+				map("gs", "<cmd>LspClangdSwitchSourceHeader<cr>", "Switch Source/Header")
+			end
 		end,
 	})
 
