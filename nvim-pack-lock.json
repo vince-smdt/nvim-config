@@ -125,10 +125,6 @@
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
     },
-    "vim-arduino": {
-      "rev": "fccc07c43b342b5899ebba63838593333dc0017c",
-      "src": "https://github.com/ChausseBenjamin/vim-arduino"
-    },
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"
