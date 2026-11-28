@@ -1,3 +1,11 @@
+vim.api.nvim_create_autocmd("PackChanged", {
+	callback = function(ev)
+		if ev.data.spec.name == "telescope-fzf-native.nvim" and ev.data.kind ~= "delete" then
+			vim.system({ "make" }, { cwd = ev.data.path })
+		end
+	end,
+})
+
 local function setup()
 	vim.pack.add({
 		{ src = GH .. "nvim-telescope/telescope.nvim" },
@@ -6,21 +14,9 @@ local function setup()
 		{ src = GH .. "nvim-telescope/telescope-ui-select.nvim" },
 	})
 
-	if vim.fn.executable("make") == 1 then
-		local fzf_dir = vim.fn.stdpath("data") .. "/site/pack/core/opt/telescope-fzf-native.nvim"
-		if vim.fn.isdirectory(fzf_dir) == 1 then
-			vim.fn.system("make -C " .. vim.fn.shellescape(fzf_dir))
-		end
-	end
-
 	require("telescope").setup({
 		defaults = {
 			path_display = { "smart" },
-		},
-		pickers = {
-			find_files = {
-				hidden = false,
-			},
 		},
 		extensions = {
 			["ui-select"] = {

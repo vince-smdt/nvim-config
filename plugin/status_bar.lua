@@ -2,8 +2,6 @@ vim.pack.add({
 	"https://github.com/nvim-lualine/lualine.nvim",
 })
 
-local everforest = require("lualine.themes.everforest")
-
 local function filename_fmt(str)
     if vim.bo.buftype == "terminal" then
         return ""
@@ -12,7 +10,7 @@ local function filename_fmt(str)
 end
 
 require("lualine").setup({
-	options = { theme = everforest },
+	options = { theme = "auto" },
 	sections = {
 		lualine_a = { "mode" },
 		lualine_b = { "branch" },

@@ -2,15 +2,14 @@
 vim.o.expandtab = true
 vim.o.shiftwidth = 4
 vim.o.breakindent = true
-vim.cmd("set tabstop=4")
-vim.cmd("set softtabstop=4")
+vim.o.tabstop = 4
+vim.o.softtabstop = 4
 
 -- Line numbers
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.cursorline = true
 vim.o.cursorlineopt = "number"
-vim.g.netrw_bufsettings = "noma nomod nu rnu nobl nowrap ro"
 
 -- Cursor
 vim.opt.guicursor = "n-v-c-i:block"
@@ -37,6 +36,11 @@ vim.o.smartcase = true
 
 -- Save & Exit
 vim.o.confirm = true
+
+-- Clipboard
+vim.schedule(function()
+	vim.o.clipboard = "unnamedplus"
+end)
 
 -- Floating windows
 vim.o.winborder = "rounded"
